@@ -1,0 +1,75 @@
+name: Build prototype from brief
+
+# A push that changes brief.json has Claude rebuild the site to match it,
+# checks the build, commits the result to main, then deploys.
+on:
+  push:
+    branches: [main]
+    paths:
+      - brief.json
+  workflow_dispatch:
+
+concurrency:
+  group: build-prototype
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build the prototype with Claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          # Set one of these two repository secrets.
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Build the prototype described in brief.json, following every rule in CLAUDE.md.
+            Replace the starter pages with one page per screen in the brief, put all
+            dummy data in src/data.js, and set the brand colour and page title from the brief.
+            Run `npm run build` and fix every error before you finish.
+            Do not run git commands; the workflow commits your changes.
+          claude_args: >-
+            --max-turns 60
+            --allowedTools "Read,Write,Edit,MultiEdit,Glob,Grep,LS,Bash(npm run build),Bash(npm install:*),Bash(npm ci),Bash(ls:*),Bash(cat:*)"
+
+      - name: Check the site builds
+        run: npm run build
+
+      - name: Commit the prototype
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Build prototype from brief.json"
+            git push origin HEAD:main
+          fi
+
+  deploy:
+    needs: generate
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: main

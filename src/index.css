@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* Brand colour for the prototype. The build step sets it from brief.json. */
+@theme {
+  --color-brand: #4f46e5;
+  --color-brand-soft: #eef2ff;
+}
