@@ -29,24 +29,78 @@
   "data": [
     {
       "entity": "Book",
-      "fields": ["id", "title", "author", "genre", "condition", "owner", "distance_km", "available"],
+      "fields": [
+        "id",
+        "title",
+        "author",
+        "genre",
+        "condition",
+        "owner",
+        "distance_km",
+        "available"
+      ],
       "sample_rows": [
-        { "id": 1, "title": "The Quiet Orchard", "author": "A. Sample", "genre": "Fiction", "condition": "Good", "owner": "Mei", "distance_km": 0.2, "available": true },
-        { "id": 2, "title": "Cooking for One", "author": "B. Example", "genre": "Food", "condition": "Like new", "owner": "Arjun", "distance_km": 0.5, "available": true },
-        { "id": 3, "title": "Stars Over the Harbour", "author": "C. Placeholder", "genre": "Sci-fi", "condition": "Worn", "owner": "Lina", "distance_km": 1.1, "available": false }
+        {
+          "id": 1,
+          "title": "The Quiet Orchard",
+          "author": "A. Sample",
+          "genre": "Fiction",
+          "condition": "Good",
+          "owner": "Mei",
+          "distance_km": 0.2,
+          "available": true
+        },
+        {
+          "id": 2,
+          "title": "Cooking for One",
+          "author": "B. Example",
+          "genre": "Food",
+          "condition": "Like new",
+          "owner": "Arjun",
+          "distance_km": 0.5,
+          "available": true
+        },
+        {
+          "id": 3,
+          "title": "Stars Over the Harbour",
+          "author": "C. Placeholder",
+          "genre": "Sci-fi",
+          "condition": "Worn",
+          "owner": "Lina",
+          "distance_km": 1.1,
+          "available": false
+        }
       ]
     },
     {
       "entity": "Request",
-      "fields": ["id", "book_id", "from", "to", "status"],
+      "fields": [
+        "id",
+        "book_id",
+        "from",
+        "to",
+        "status"
+      ],
       "sample_rows": [
-        { "id": 1, "book_id": 2, "from": "You", "to": "Arjun", "status": "Pending" },
-        { "id": 2, "book_id": 5, "from": "Sam", "to": "You", "status": "Pending" }
+        {
+          "id": 1,
+          "book_id": 2,
+          "from": "You",
+          "to": "Arjun",
+          "status": "Pending"
+        },
+        {
+          "id": 2,
+          "book_id": 5,
+          "from": "Sam",
+          "to": "You",
+          "status": "Pending"
+        }
       ]
     }
   ],
   "style": {
-    "primary_colour": "#0f766e",
-    "tone": "Warm and neighbourly, plain words, rounded cards"
+    "primary_colour": "#7c3aed",
+    "tone": "Warm and neighbourly, plain words, rounded cards, a friendly purple accent"
   }
 }
