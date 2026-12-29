@@ -2,6 +2,10 @@ name: Build prototype from brief
 
 # A push that changes brief.json has Claude rebuild the site to match it,
 # checks the build, commits the result to main, then deploys.
+#
+# The Claude Code Action does not accept push events, so a push only starts
+# a tiny job that dispatches this same workflow. workflow_dispatch runs are
+# accepted by the action, and GITHUB_TOKEN is allowed to start them.
 on:
   push:
     branches: [main]
@@ -10,11 +14,24 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: build-prototype
+  group: build-prototype-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
+  dispatch:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Start the build for the new brief
+        run: gh workflow run build.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   generate:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -66,6 +83,7 @@ jobs:
 
   deploy:
     needs: generate
+    if: github.event_name == 'workflow_dispatch'
     permissions:
       contents: read
       pages: write

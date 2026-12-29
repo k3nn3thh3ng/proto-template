@@ -5,7 +5,7 @@ A starter that turns a `brief.json` into a live, clickable prototype on GitHub P
 ## How it works
 
 1. Edit `brief.json` and push it to `main`.
-2. `build.yml` runs Claude Code, which builds the site described in the brief, following the house rules in `CLAUDE.md`. The workflow checks that the site builds and commits it to `main`.
+2. `build.yml` starts itself again as a manual-style run (the Claude Code Action does not accept push events), runs Claude Code, which builds the site described in the brief, following the house rules in `CLAUDE.md`. The workflow checks that the site builds and commits it to `main`.
 3. `build.yml` then calls `deploy.yml`, which builds with Vite and publishes to `https://<user>.github.io/<repo>/`. The live URL is printed in the run summary.
 
 Any other push to `main` (for example a hand edit to a page) deploys straight away through `deploy.yml`.
