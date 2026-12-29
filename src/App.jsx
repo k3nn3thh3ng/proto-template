@@ -1,17 +1,19 @@
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
-import Home from './pages/Home.jsx'
-import Items from './pages/Items.jsx'
+import Browse from './pages/Browse.jsx'
+import BookDetails from './pages/BookDetails.jsx'
+import MyShelf from './pages/MyShelf.jsx'
+import Requests from './pages/Requests.jsx'
 
-// One route per screen in brief.json. Keep this list in step with
-// `screens` in src/data.js so the navigation shows every screen.
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/items" element={<Items />} />
-        <Route path="*" element={<Home />} />
+        <Route path="/" element={<Browse />} />
+        <Route path="/book/:id" element={<BookDetails />} />
+        <Route path="/my-shelf" element={<MyShelf />} />
+        <Route path="/requests" element={<Requests />} />
+        <Route path="*" element={<Browse />} />
       </Route>
     </Routes>
   )
