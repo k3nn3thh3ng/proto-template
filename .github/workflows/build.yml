@@ -56,6 +56,8 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          # The dispatch job above starts this run as the github-actions bot.
+          allowed_bots: github-actions
           prompt: |
             Build the prototype described in brief.json, following every rule in CLAUDE.md.
             Replace the starter pages with one page per screen in the brief, put all
