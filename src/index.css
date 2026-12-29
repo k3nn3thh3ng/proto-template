@@ -2,6 +2,6 @@
 
 /* Brand colour for the prototype. The build step sets it from brief.json. */
 @theme {
-  --color-brand: #0f766e;
-  --color-brand-soft: #ccfbf1;
+  --color-brand: #7c3aed;
+  --color-brand-soft: #ede9fe;
 }
