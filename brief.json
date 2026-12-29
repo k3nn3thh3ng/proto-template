@@ -2,7 +2,7 @@
   "app_name": "ShelfSwap",
   "repo_name": "proto-shelfswap",
   "pitch": "Neighbours lend and borrow books from each other's shelves instead of buying new ones.",
-  "problem": "People own books they have finished with, and neighbours buy the same titles new.",
+  "problem": "People own books they have finished with, while neighbours buy the same titles new.",
   "target_user": "Readers in one apartment block or street who want to share books locally.",
   "screens": [
     {

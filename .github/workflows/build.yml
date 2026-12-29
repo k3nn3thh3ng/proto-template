@@ -72,6 +72,8 @@ jobs:
         run: npm run build
 
       - name: Commit the prototype
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -80,7 +82,8 @@ jobs:
             echo "Nothing changed."
           else
             git commit -m "Build prototype from brief.json"
-            git push origin HEAD:main
+            # The Claude step rewrites git credentials, so push with an explicit token URL.
+            git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
           fi
 
   deploy:
